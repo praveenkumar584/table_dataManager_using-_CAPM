@@ -3,26 +3,26 @@ Content-Type: application/json
 
 {
   "employee": {
-    "employeeID": "EMP004",
-    "lastName": "P",
-    "firstName": "Manikanta",
+    "employeeID": "EMP002",
+    "firstName": "jhon",
+    "lastName": "alice",
     "gender": "Male",
-    "email": "Sanjeeva@example.com",
-    "department": "LLB",
-    "employmentType": "Full Time",
-    "maritalStatus": "married",
-    "salary": "60000.00",
-    "jobTitle": "Developer",
-    "birthDate": "2005-01-01",
-    "hireDate": "2025-01-01",
-    "address": "123 Street",
-    "city": "Hyderabad",
+    "email": "jhon@example.com",
+    "department": "Functional",
+    "employmentType": "Part Time",
+    "maritalStatus": "unmarried",
+    "salary": "120000.00",
+    "jobTitle": "Analyst",
+    "birthDate": "1999-01-01",
+    "hireDate": "2024-01-01",
+    "address": "Street-07 kankal",
+    "city": "Vikarabad",
     "region": "Telangana",
-    "postalCode": "506501",
+    "postalCode": "501501",
     "country": "India",
     "phoneNumber": "9876543210",
-    "emergencyContactName": "Sridhar",
+    "emergencyContactName": "Alex",
     "emergencyContactPhone": "9980797787",
-    "reportsTo": "Manager"
+    "reportsTo": "HR"
   }
 }

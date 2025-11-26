@@ -3,8 +3,8 @@ entity Employees
 {
     key sID:UUID @readonly;
     employeeID:String @unique @mandatory  @assert.format:'^[A-Za-z0-9]+$';
-    lastName:String @mandatory @assert.format:'^[A-Za-z ]+$';
     firstName:String @mandatory @assert.format:'^[A-Za-z ]+$';
+    lastName:String @mandatory @assert.format:'^[A-Za-z ]+$';
     gender:String @assert.enum:['Male','Female','Other'];
     email:String @mandatory @assert.format:'email';
     department:String @mandatory;
