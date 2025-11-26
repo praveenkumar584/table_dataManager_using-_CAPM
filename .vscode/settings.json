@@ -1,0 +1,10 @@
+{
+    "sqltools.connections": [
+        {
+            "previewLimit": 200,
+            "driver": "SQLite",
+            "name": "emp_db_conn",
+            "database": "${workspaceFolder:z_table_data_manager}/employeeDatabase"
+        }
+    ]
+}

@@ -1,0 +1,110 @@
+_schema-version: 3.3.0
+ID: z_table_data_manager
+description: A simple CAP project.
+version: 1.0.0
+modules:
+- name: z_table_data_manager-srv
+  type: nodejs
+  path: gen/srv
+  requires:
+  - name: z_table_data_manager-auth
+  - name: z_table_data_manager-postgres
+  - name: z_table_data_manager-connectivity
+  provides:
+  - name: srv-api
+    properties:
+      srv-url: ${default-url}
+  parameters:
+    buildpack: nodejs_buildpack
+    instances: 1
+  build-parameters:
+    builder: npm-ci
+- name: z_table_data_manager-postgres-deployer
+  type: nodejs
+  path: gen/pg
+  requires:
+  - name: z_table_data_manager-postgres
+  parameters:
+    buildpack: nodejs_buildpack
+    no-route: true
+    no-start: true
+    tasks:
+    - command: npm start
+      name: deploy-to-postgresql
+- name: z_table_data_manager-app-content
+  type: com.sap.application.content
+  path: .
+  requires:
+  - name: z_table_data_manager-repo-host
+    parameters:
+      content-target: true
+  build-parameters:
+    build-result: resources
+    requires:
+    - artifacts:
+      - datamanagerapp.zip
+      name: datamanagerapp
+      target-path: resources/
+- name: datamanagerapp
+  type: html5
+  path: app/datamanagerapp
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
+resources:
+- name: z_table_data_manager-auth
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      tenant-mode: dedicated
+      xsappname: z_table_data_manager-${org}-${space}
+    path: ./xs-security.json
+    service: xsuaa
+    service-plan: application
+- name: z_table_data_manager-postgres
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: postgresql-db
+    service-plan: development
+- name: z_table_data_manager-connectivity
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: connectivity
+    service-plan: lite
+- name: z_table_data_manager-repo-host
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-name: z_table_data_manager-html5-service
+    service-plan: app-host
+- name: z_table_data_manager-destination-service
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      HTML5Runtime_enabled: false
+      init_data:
+        instance:
+          destinations:
+          - Authentication: NoAuthentication
+            Name: ui5
+            ProxyType: Internet
+            Type: HTTP
+            URL: https://ui5.sap.com
+          existing_destinations_policy: update
+      version: 1.0.0
+    service: destination
+    service-name: z_table_data_manager-destination-service
+    service-plan: lite
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true
+build-parameters:
+  before-all:
+  - builder: custom
+    commands:
+    - npm ci
+    - npx cds build --production
